@@ -43,7 +43,10 @@
     ~WSLLock() { recursive_mutex_exit(&wsl_mutex); }
   };
 #else
-  struct WSLLock {};
+  // Nothing to lock; the constructor keeps the compiler from reporting unused variables
+  struct WSLLock {
+    WSLLock() {}
+  };
   static ETSTimer wsl_timer;
 #endif
 
